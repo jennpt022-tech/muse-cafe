@@ -1,6 +1,6 @@
 {
-  "name": "Kafi House",
-  "description": "Specialty coffee, ceremonial matcha, sourdough plates, and late-night patio seating near Birla College, Kalyan West.",
+  "name": "Muse Cafe",
+  "description": "Specialty coffee, ceremonial matcha, sourdough plates, and late-night patio seating in Kalyan West.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

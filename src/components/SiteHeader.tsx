@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import type { PageId } from '../data/kafiData';
+import { CAFE_INFO, PAGE_PATHS, type PageId } from '../data/museData';
 
 interface SiteHeaderProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
 }
 
-const NAV_LINKS: { id: PageId; label: string }[] = [
+const NAV_LINKS: { id: Exclude<PageId, 'not-found' | 'book-a-table'>; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'menu', label: 'Menu' },
   { id: 'about', label: 'About Us' },
@@ -31,20 +31,20 @@ export function SiteHeader({ currentPage, onNavigate }: SiteHeaderProps) {
     return () => window.removeEventListener('keydown', handleKey);
   }, [mobileOpen]);
 
-  const isReservation = currentPage === 'reservation';
+  const isReservation = currentPage === 'book-a-table';
 
   return (
     <header className="border-b border-sand/15 bg-charcoal/95 sticky top-0 z-40 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-6 md:px-8 py-4 md:py-5 flex items-center justify-between gap-6">
         <a
-          href="#home"
+          href={PAGE_PATHS.home}
           onClick={(e) => {
             e.preventDefault();
             onNavigate('home');
           }}
           className="font-headline text-2xl font-bold text-sand whitespace-nowrap shrink-0 hover:text-apricot transition-colors"
         >
-          kafi house
+          {CAFE_INFO.wordmark}
         </a>
 
         <nav
@@ -56,7 +56,7 @@ export function SiteHeader({ currentPage, onNavigate }: SiteHeaderProps) {
             return (
               <a
                 key={link.id}
-                href={`#${link.id}`}
+                href={PAGE_PATHS[link.id]}
                 aria-current={active ? 'page' : undefined}
                 onClick={(e) => {
                   e.preventDefault();
@@ -76,11 +76,11 @@ export function SiteHeader({ currentPage, onNavigate }: SiteHeaderProps) {
 
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#reservation"
+            href={PAGE_PATHS['book-a-table']}
             aria-current={isReservation ? 'page' : undefined}
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('reservation');
+              onNavigate('book-a-table');
             }}
             className={`font-semibold text-sm px-5 py-2.5 min-h-[40px] inline-flex items-center justify-center rounded-full whitespace-nowrap shrink-0 transition-colors ${
               isReservation
@@ -115,7 +115,7 @@ export function SiteHeader({ currentPage, onNavigate }: SiteHeaderProps) {
             return (
               <a
                 key={link.id}
-                href={`#${link.id}`}
+                href={PAGE_PATHS[link.id]}
                 aria-current={active ? 'page' : undefined}
                 onClick={(e) => {
                   e.preventDefault();

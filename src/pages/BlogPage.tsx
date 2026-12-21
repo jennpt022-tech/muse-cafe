@@ -4,10 +4,11 @@ import { CafeImage } from '../components/CafeImage';
 import {
   BLOG_ARTICLES,
   IMAGES,
+  PAGE_PATHS,
   type BlogArticle,
   type MenuCategory,
   type PageId,
-} from '../data/kafiData';
+} from '../data/museData';
 
 interface BlogPageProps {
   onNavigate: (page: PageId, category?: MenuCategory) => void;
@@ -34,10 +35,10 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
     <div className="flex flex-col gap-10">
       <section className="flex flex-col gap-3">
         <span className="font-mono text-xs uppercase tracking-widest text-apricot">
-          The Kafi Journal
+          The Muse Cafe Journal
         </span>
         <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1]">
-          Brew notes &amp; cafe stories.
+          Brew notes &amp; cafe guides in Kalyan.
         </h1>
       </section>
 
@@ -55,10 +56,12 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
       >
         <div className="lg:col-span-6 h-72 lg:h-full lg:min-h-[340px] bg-charcoal">
           <CafeImage
-            src={featured.image ?? IMAGES.berryMatcha}
-            alt={featured.imageAlt ?? featured.title}
+            src={featured.image?.src ?? IMAGES.berryMatcha.src}
+            alt={featured.image?.alt ?? featured.title}
+            width={featured.image?.width ?? IMAGES.berryMatcha.width}
+            height={featured.image?.height ?? IMAGES.berryMatcha.height}
             className="w-full h-full object-cover"
-            fallbackTitle="Berry Matcha"
+            fallbackTitle="Berry Matcha at Muse Cafe"
             eager
           />
         </div>
@@ -76,28 +79,62 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
       </article>
 
       <section
-        aria-label="More journal articles"
-        className="grid grid-cols-1 md:grid-cols-3 gap-6"
+        aria-labelledby="more-guides-heading"
+        className="flex flex-col gap-5"
       >
-        {rest.map((article) => (
-          <button
-            key={article.id}
-            type="button"
-            onClick={() => setSelectedArticle(article)}
-            className="group text-left bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2 hover:border-apricot/40 hover:-translate-y-0.5 transition-all cursor-pointer"
-          >
-            <span className="font-mono text-xs text-apricot">
-              {article.category} · {article.readTime}
-            </span>
-            <h3 className="font-headline text-xl font-bold text-sand group-hover:text-apricot transition-colors">
-              {article.title}
-            </h3>
-            <p className="text-sm text-sand/75 text-pretty leading-relaxed">
-              {article.excerpt}
-            </p>
-          </button>
-        ))}
+        <h2
+          id="more-guides-heading"
+          className="font-headline text-2xl font-bold border-b border-sand/15 pb-3"
+        >
+          More Coffee, Date-Night &amp; Hangout Guides
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {rest.map((article) => (
+            <button
+              key={article.id}
+              type="button"
+              onClick={() => setSelectedArticle(article)}
+              className="group text-left bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2 hover:border-apricot/40 hover:-translate-y-0.5 transition-all cursor-pointer"
+            >
+              <span className="font-mono text-xs text-apricot">
+                {article.category} · {article.readTime}
+              </span>
+              <h3 className="font-headline text-xl font-bold text-sand group-hover:text-apricot transition-colors">
+                {article.title}
+              </h3>
+              <p className="text-sm text-sand/75 text-pretty leading-relaxed">
+                {article.excerpt}
+              </p>
+            </button>
+          ))}
+        </div>
       </section>
+
+      <p className="text-sm text-sand/75 text-pretty">
+        Ready to try our pours in person? Browse the{' '}
+        <a
+          href={PAGE_PATHS.menu}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('menu', 'all');
+          }}
+          className="text-apricot hover:underline underline-offset-4"
+        >
+          Muse Cafe menu in Kalyan
+        </a>{' '}
+        or{' '}
+        <a
+          href={PAGE_PATHS['book-a-table']}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('book-a-table');
+          }}
+          className="text-apricot hover:underline underline-offset-4"
+        >
+          book a table for brunch or evening coffee
+        </a>
+        .
+      </p>
 
       {selectedArticle && (
         <div
@@ -136,8 +173,10 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
             {selectedArticle.image && (
               <div className="w-full h-60 rounded-2xl overflow-hidden border border-sand/15 bg-charcoal">
                 <CafeImage
-                  src={selectedArticle.image}
-                  alt={selectedArticle.imageAlt ?? selectedArticle.title}
+                  src={selectedArticle.image.src}
+                  alt={selectedArticle.image.alt}
+                  width={selectedArticle.image.width}
+                  height={selectedArticle.image.height}
                   className="w-full h-full object-cover"
                   fallbackTitle={selectedArticle.title}
                 />
@@ -169,13 +208,14 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
               <button
                 type="button"
                 onClick={() => {
+                  const page = selectedArticle.relatedPage;
                   const cat = selectedArticle.relatedCategory;
                   setSelectedArticle(null);
-                  onNavigate('menu', cat);
+                  onNavigate(page, cat);
                 }}
                 className="bg-terracotta text-charcoal font-semibold text-sm px-5 py-2.5 min-h-[42px] rounded-full hover:bg-terracotta/90 transition-colors cursor-pointer"
               >
-                Explore on Menu
+                {selectedArticle.relatedCta}
               </button>
               <button
                 type="button"

@@ -4,6 +4,8 @@ import { Coffee } from 'lucide-react';
 interface CafeImageProps {
   src: string;
   alt: string;
+  width: number;
+  height: number;
   className?: string;
   fallbackTitle?: string;
   eager?: boolean;
@@ -12,8 +14,10 @@ interface CafeImageProps {
 export function CafeImage({
   src,
   alt,
+  width,
+  height,
   className = '',
-  fallbackTitle = 'Kafi House',
+  fallbackTitle = 'Muse Cafe',
   eager = false,
 }: CafeImageProps) {
   const [failed, setFailed] = useState(false);
@@ -37,7 +41,11 @@ export function CafeImage({
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
       loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      fetchPriority={eager ? 'high' : undefined}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

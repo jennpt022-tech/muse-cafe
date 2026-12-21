@@ -3,12 +3,14 @@ import { CafeImage } from '../components/CafeImage';
 import {
   GUEST_OPTIONS,
   IMAGES,
+  PAGE_PATHS,
   SEATING_OPTIONS,
   TIME_SLOTS,
+  type PageId,
   type SavedReservation,
-} from '../data/kafiData';
+} from '../data/museData';
 
-const STORAGE_KEY = 'kafi_house_last_reservation';
+const STORAGE_KEY = 'muse_cafe_last_reservation';
 
 function getDefaultDate(): string {
   const designDefault = '2026-12-26';
@@ -28,7 +30,11 @@ function loadSavedReservation(): SavedReservation | null {
   }
 }
 
-export function ReservationPage() {
+interface ReservationPageProps {
+  onNavigate?: (page: PageId) => void;
+}
+
+export function ReservationPage({ onNavigate }: ReservationPageProps) {
   const [date, setDate] = useState(getDefaultDate);
   const [guests, setGuests] = useState<string>(GUEST_OPTIONS[0]);
   const [timeSlot, setTimeSlot] = useState<string>(TIME_SLOTS[0]);
@@ -46,7 +52,7 @@ export function ReservationPage() {
     e.preventDefault();
     if (!name.trim() || !phone.trim() || !date) return;
 
-    const refCode = `KH-${Math.floor(1000 + Math.random() * 9000)}`;
+    const refCode = `MC-${Math.floor(1000 + Math.random() * 9000)}`;
     const reservation: SavedReservation = {
       id: refCode,
       date,
@@ -87,7 +93,7 @@ export function ReservationPage() {
           Table Reservations
         </span>
         <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1]">
-          Save your table.
+          Book a table at Muse Cafe in Kalyan.
         </h1>
       </section>
 
@@ -97,6 +103,10 @@ export function ReservationPage() {
           onSubmit={handleSubmit}
           className="lg:col-span-7 bg-surface rounded-3xl p-6 sm:p-8 border border-sand/15 flex flex-col gap-5"
         >
+          <h2 className="font-headline text-2xl font-bold text-sand">
+            Reserve Your Seating
+          </h2>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="r-date" className="text-sm font-medium text-sand">
@@ -251,7 +261,7 @@ export function ReservationPage() {
               className="border-t border-sand/15 pt-4 flex flex-col gap-2"
             >
               <p className="text-sm text-apricot font-medium">
-                Table held! See you at Kafi House near Birla College.
+                Table held! See you at Muse Cafe near Birla College.
               </p>
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-sand/75 font-mono tabular-nums">
                 <span>
@@ -273,20 +283,49 @@ export function ReservationPage() {
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="h-64 rounded-3xl overflow-hidden border border-sand/20 bg-surface">
             <CafeImage
-              src={IMAGES.nightPatio}
-              alt="Kafi House evening patio seating"
+              src={IMAGES.eveningPatio.src}
+              alt={IMAGES.eveningPatio.alt}
+              width={IMAGES.eveningPatio.width}
+              height={IMAGES.eveningPatio.height}
               className="w-full h-full object-cover"
-              fallbackTitle="Evening Patio Seating"
+              fallbackTitle="Muse Cafe Patio Seating"
               eager
             />
           </div>
-          <div className="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2">
+          <div className="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-3">
             <h2 className="font-headline text-xl font-bold">
               Walk-ins &amp; Group Holds
             </h2>
             <p className="text-sm text-sand/75 text-pretty leading-relaxed">
               We hold reserved tables for 15 minutes past your booking time.
               Walk-in seating is always open for solo coffee runs.
+            </p>
+            <p className="text-xs text-sand/75 pt-2 border-t border-sand/10">
+              Preview dishes before you arrive on the{' '}
+              <a
+                href={PAGE_PATHS.menu}
+                onClick={(e) => {
+                  if (!onNavigate) return;
+                  e.preventDefault();
+                  onNavigate('menu');
+                }}
+                className="text-apricot hover:underline underline-offset-4"
+              >
+                Muse Cafe menu
+              </a>{' '}
+              or check{' '}
+              <a
+                href={PAGE_PATHS.contact}
+                onClick={(e) => {
+                  if (!onNavigate) return;
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
+                className="text-apricot hover:underline underline-offset-4"
+              >
+                parking and directions
+              </a>
+              .
             </p>
           </div>
         </div>

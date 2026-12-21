@@ -1,60 +1,132 @@
 import { useCallback, useEffect, useState } from 'react';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
-import type { MenuCategory, PageId } from './data/kafiData';
+import {
+  CAFE_JSON_LD,
+  PAGE_PATHS,
+  PAGE_SEO,
+  type MenuCategory,
+  type PageId,
+} from './data/museData';
 import { AboutPage } from './pages/AboutPage';
 import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { ReservationPage } from './pages/ReservationPage';
 
-const PAGE_TITLES: Record<PageId, string> = {
-  home: 'Kafi House — Coffee, Matcha & Late Nights in Kalyan West',
-  menu: 'Menu — Kafi House',
-  about: 'About Us — Kafi House',
-  blog: 'Blog — Kafi House',
-  contact: 'Location & Contact — Kafi House',
-  reservation: 'Reserve a Table — Kafi House',
+const PATH_TO_PAGE: Record<string, PageId> = {
+  '/': 'home',
+  '/index.html': 'home',
+  '/menu': 'menu',
+  '/about': 'about',
+  '/blog': 'blog',
+  '/contact': 'contact',
+  '/book-a-table': 'book-a-table',
 };
 
-const VALID_PAGES = new Set<PageId>([
-  'home',
-  'menu',
-  'about',
-  'blog',
-  'contact',
-  'reservation',
-]);
-
-function readPageFromHash(): PageId {
-  const hash = window.location.hash.replace(/^#\/?/, '').trim() as PageId;
-  return VALID_PAGES.has(hash) ? hash : 'home';
+function normalizePath(pathname: string): string {
+  if (!pathname || pathname === '/') return '/';
+  const cleaned = pathname.replace(/\/+$/, '').toLowerCase();
+  return cleaned || '/';
 }
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>(readPageFromHash);
+function readPageFromLocation(): PageId {
+  if (typeof window === 'undefined') return 'home';
+  const normalized = normalizePath(window.location.pathname);
+  return PATH_TO_PAGE[normalized] ?? 'not-found';
+}
+
+function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function removeMeta(attr: 'name' | 'property', key: string) {
+  const el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (el) el.remove();
+}
+
+function upsertCanonical(href: string) {
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', href);
+}
+
+function syncJsonLd(include: boolean) {
+  const id = 'muse-cafe-json-ld';
+  const existing = document.getElementById(id);
+  if (include) {
+    const script = existing ?? document.createElement('script');
+    script.id = id;
+    script.setAttribute('type', 'application/ld+json');
+    script.textContent = JSON.stringify(CAFE_JSON_LD);
+    if (!existing) document.head.appendChild(script);
+  } else if (existing) {
+    existing.remove();
+  }
+}
+
+interface AppProps {
+  initialPage?: PageId;
+}
+
+export default function App({ initialPage }: AppProps = {}) {
+  const [currentPage, setCurrentPage] = useState<PageId>(
+    () => initialPage ?? readPageFromLocation()
+  );
   const [menuCategory, setMenuCategory] = useState<MenuCategory>('all');
 
   useEffect(() => {
-    document.title = PAGE_TITLES[currentPage];
+    const seo = PAGE_SEO[currentPage];
+    document.title = seo.title;
+    upsertMeta('name', 'description', seo.description);
+    upsertCanonical(seo.canonical);
+    upsertMeta('property', 'og:title', seo.title);
+    upsertMeta('property', 'og:description', seo.description);
+    upsertMeta('property', 'og:url', seo.canonical);
+    upsertMeta('property', 'og:image', seo.ogImage);
+    upsertMeta('name', 'twitter:title', seo.title);
+    upsertMeta('name', 'twitter:description', seo.description);
+    upsertMeta('name', 'twitter:image', seo.ogImage);
+    if (seo.robots) {
+      upsertMeta('name', 'robots', seo.robots);
+    } else {
+      removeMeta('name', 'robots');
+    }
+    syncJsonLd(Boolean(seo.includeJsonLd));
   }, [currentPage]);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      setCurrentPage(readPageFromHash());
+    const handlePopState = () => {
+      setCurrentPage(readPageFromLocation());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   const navigate = useCallback((page: PageId, category?: MenuCategory) => {
+    if (page === 'not-found') {
+      setCurrentPage('not-found');
+      return;
+    }
     if (page === 'menu' && category) {
       setMenuCategory(category);
     }
+    const targetPath = PAGE_PATHS[page];
     setCurrentPage(page);
-    if (window.location.hash !== `#${page}`) {
-      window.location.hash = page;
+    if (normalizePath(window.location.pathname) !== targetPath) {
+      window.history.pushState({ page }, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -69,12 +141,16 @@ export default function App() {
           <MenuPage
             activeCategory={menuCategory}
             onCategoryChange={setMenuCategory}
+            onNavigate={navigate}
           />
         )}
         {currentPage === 'about' && <AboutPage onNavigate={navigate} />}
         {currentPage === 'blog' && <BlogPage onNavigate={navigate} />}
-        {currentPage === 'contact' && <ContactPage />}
-        {currentPage === 'reservation' && <ReservationPage />}
+        {currentPage === 'contact' && <ContactPage onNavigate={navigate} />}
+        {currentPage === 'book-a-table' && (
+          <ReservationPage onNavigate={navigate} />
+        )}
+        {currentPage === 'not-found' && <NotFoundPage onNavigate={navigate} />}
       </main>
 
       <SiteFooter onNavigate={navigate} />

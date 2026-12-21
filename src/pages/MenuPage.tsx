@@ -3,15 +3,22 @@ import {
   IMAGES,
   MENU_SECTIONS,
   MENU_TABS,
+  PAGE_PATHS,
   type MenuCategory,
-} from '../data/kafiData';
+  type PageId,
+} from '../data/museData';
 
 interface MenuPageProps {
   activeCategory: MenuCategory;
   onCategoryChange: (category: MenuCategory) => void;
+  onNavigate?: (page: PageId) => void;
 }
 
-export function MenuPage({ activeCategory, onCategoryChange }: MenuPageProps) {
+export function MenuPage({
+  activeCategory,
+  onCategoryChange,
+  onNavigate,
+}: MenuPageProps) {
   const visibleSections =
     activeCategory === 'all'
       ? MENU_SECTIONS
@@ -58,8 +65,10 @@ export function MenuPage({ activeCategory, onCategoryChange }: MenuPageProps) {
 
       <div className="w-full h-72 rounded-3xl overflow-hidden border border-sand/20 bg-surface">
         <CafeImage
-          src={IMAGES.icedDuo}
-          alt="Iced coffee and ceremonial matcha latte at Kafi House"
+          src={IMAGES.latteMatcha.src}
+          alt={IMAGES.latteMatcha.alt}
+          width={IMAGES.latteMatcha.width}
+          height={IMAGES.latteMatcha.height}
           className="w-full h-full object-cover"
           fallbackTitle="Iced Coffee & Matcha Bar"
           eager
@@ -104,6 +113,34 @@ export function MenuPage({ activeCategory, onCategoryChange }: MenuPageProps) {
           </section>
         ))}
       </div>
+
+      <p className="text-sm text-sand/75 border-t border-sand/15 pt-6 text-pretty">
+        Want to pair your espresso or plan a brunch spread in Kalyan? Browse our{' '}
+        <a
+          href={PAGE_PATHS.blog}
+          onClick={(e) => {
+            if (!onNavigate) return;
+            e.preventDefault();
+            onNavigate('blog');
+          }}
+          className="text-apricot hover:underline underline-offset-4"
+        >
+          Muse Cafe coffee and pairing guides
+        </a>{' '}
+        or{' '}
+        <a
+          href={PAGE_PATHS['book-a-table']}
+          onClick={(e) => {
+            if (!onNavigate) return;
+            e.preventDefault();
+            onNavigate('book-a-table');
+          }}
+          className="text-apricot hover:underline underline-offset-4"
+        >
+          book a table at Muse Cafe in Kalyan
+        </a>
+        .
+      </p>
     </div>
   );
 }

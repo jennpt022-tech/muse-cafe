@@ -1,9 +1,13 @@
 import { type FormEvent, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { CafeImage } from '../components/CafeImage';
-import { CAFE_INFO, IMAGES } from '../data/kafiData';
+import { CAFE_INFO, IMAGES, PAGE_PATHS, type PageId } from '../data/museData';
 
-export function ContactPage() {
+interface ContactPageProps {
+  onNavigate?: (page: PageId) => void;
+}
+
+export function ContactPage({ onNavigate }: ContactPageProps) {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [message, setMessage] = useState('');
@@ -36,7 +40,7 @@ export function ContactPage() {
           Visit Us
         </span>
         <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1]">
-          Find us in Kalyan West.
+          Find Muse Cafe in Kalyan West.
         </h1>
       </section>
 
@@ -44,23 +48,37 @@ export function ContactPage() {
         <div className="lg:col-span-6 flex flex-col gap-6">
           <div className="h-64 rounded-3xl overflow-hidden border border-sand/20 bg-surface">
             <CafeImage
-              src={IMAGES.storefrontNight}
-              alt="Kafi House storefront at night"
+              src={IMAGES.storefrontNight.src}
+              alt={IMAGES.storefrontNight.alt}
+              width={IMAGES.storefrontNight.width}
+              height={IMAGES.storefrontNight.height}
               className="w-full h-full object-cover"
-              fallbackTitle="Kafi House Storefront"
+              fallbackTitle="Muse Cafe Storefront"
               eager
             />
           </div>
 
           <div className="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-5">
+            <h2 className="font-headline text-xl font-bold text-sand">
+              Address, Timings &amp; Contact
+            </h2>
+
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="font-mono text-xs text-apricot uppercase tracking-wider">
+                <h3 className="font-mono text-xs text-apricot uppercase tracking-wider">
                   Address
-                </span>
+                </h3>
                 <p className="text-base font-medium mt-1 leading-relaxed text-sand">
                   {CAFE_INFO.address}
                 </p>
+                <a
+                  href={CAFE_INFO.mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-xs text-apricot hover:underline underline-offset-4 mt-1.5"
+                >
+                  Open directions on Google Maps
+                </a>
               </div>
               <button
                 type="button"
@@ -81,22 +99,81 @@ export function ContactPage() {
                 )}
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-4 pt-1 border-t border-sand/10">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-sand/10">
               <div>
-                <span className="font-mono text-xs text-apricot uppercase tracking-wider">
-                  Hours
-                </span>
+                <h3 className="font-mono text-xs text-apricot uppercase tracking-wider">
+                  Opening Hours
+                </h3>
                 <p className="text-sm mt-1 tabular-nums text-sand/90">
                   {CAFE_INFO.hours}
                 </p>
               </div>
               <div>
-                <span className="font-mono text-xs text-apricot uppercase tracking-wider">
-                  Social
-                </span>
-                <p className="text-sm mt-1 text-sand/90">{CAFE_INFO.social}</p>
+                <h3 className="font-mono text-xs text-apricot uppercase tracking-wider">
+                  Phone / WhatsApp
+                </h3>
+                <p className="text-sm mt-1 tabular-nums text-sand/90">
+                  <a
+                    href={CAFE_INFO.phoneHref}
+                    className="hover:text-apricot transition-colors"
+                  >
+                    {CAFE_INFO.phoneDisplay}
+                  </a>
+                  {' · '}
+                  <a
+                    href={CAFE_INFO.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-apricot hover:underline underline-offset-4"
+                  >
+                    WhatsApp
+                  </a>
+                </p>
               </div>
             </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-sand/10">
+              <div>
+                <h3 className="font-mono text-xs text-apricot uppercase tracking-wider">
+                  Parking Tips
+                </h3>
+                <p className="text-sm mt-1 text-sand/80 leading-relaxed">
+                  {CAFE_INFO.parking}
+                </p>
+              </div>
+              <div>
+                <h3 className="font-mono text-xs text-apricot uppercase tracking-wider">
+                  Social
+                </h3>
+                <p className="text-sm mt-1 text-sand/90">
+                  <a
+                    href={CAFE_INFO.socialHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-apricot transition-colors"
+                  >
+                    {CAFE_INFO.social}
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <p className="text-xs text-sand/75 pt-2 border-t border-sand/10">
+              Coming with a group?{' '}
+              <a
+                href={PAGE_PATHS['book-a-table']}
+                onClick={(e) => {
+                  if (!onNavigate) return;
+                  e.preventDefault();
+                  onNavigate('book-a-table');
+                }}
+                className="text-apricot hover:underline underline-offset-4"
+              >
+                Book a table at Muse Cafe Kalyan
+              </a>{' '}
+              to hold your seating.
+            </p>
           </div>
         </div>
 
