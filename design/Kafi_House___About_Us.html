@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Kafi House</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1C1917',
+            surface: '#292524',
+            sand: '#F5EFE6',
+            terracotta: '#E05A36',
+            apricot: '#F4A261',
+          },
+          fontFamily: {
+            display: ['"Bitter"', 'serif'],
+            headline: ['"Bitter"', 'serif'],
+            body: ['"Instrument Sans"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-charcoal text-sand font-body min-h-screen flex flex-col">
+
+  <!-- Shared Dark Header -->
+  <header class="border-b border-sand/15">
+    <div class="max-w-6xl mx-auto px-8 py-5 flex items-center justify-between gap-6">
+      <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="font-headline text-2xl font-bold text-sand">kafi house</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8 text-sm font-medium text-sand/80">
+        <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="hover:text-sand">Home</a>
+        <a href="../sunset-menu/SunsetMenu.html" class="hover:text-sand">Menu</a>
+        <a href="../sunset-about/SunsetAbout.html" aria-current="page" class="text-apricot font-semibold">About Us</a>
+        <a href="../sunset-blog/SunsetBlog.html" class="hover:text-sand">Blog</a>
+        <a href="../sunset-contact/SunsetContact.html" class="hover:text-sand">Location &amp; Contact</a>
+      </nav>
+      <a href="../sunset-reservation/SunsetReservation.html" class="bg-apricot text-charcoal font-semibold text-sm px-5 py-2 rounded-full">Book a Table</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-12 flex flex-col gap-12">
+
+    <section class="flex flex-col items-center text-center gap-6">
+      <span class="font-mono text-xs uppercase tracking-widest text-apricot">Our Story · Kalyan West</span>
+      <h1 class="font-display text-5xl md:text-6xl font-bold text-balance">
+        Not Bandra. Right here in Kalyan.
+      </h1>
+      <p class="text-base text-sand/80 max-w-prose text-pretty">
+        We opened Kafi House near Birla College so you never have to cross town for a proper V60 pourover, freshly whisked matcha, or scratch-baked sourdough.
+      </p>
+
+      <!-- Single Hero Image -->
+      <div class="w-full h-80 md:h-[400px] rounded-3xl overflow-hidden border border-sand/20 mt-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7-QKfQl83l4v7MgZhb0o5TnizZHtL76G4z1rs5T7_hjmc4qYYbnH4ya3bRSw_3xmgpvZ9IK8VOBzsGtZDG-ixDEwD-HOLT3r3PP1nZrb0bR9wRA9rErI-Ce9QFiReNlz0VJqPreV9iAg2lXuGANkPsTV7ut1dSTQZR6AQkLU-jmmFRhzbfXo3uHiPlKZSarbmPDVQ6Xz27Ug6RT-CwAPj8iS-7vJXIEGJQF4mNVCoW4AU4A19uZEBNA" alt="Arched entrance and palm patio at Kafi House" class="w-full h-full object-cover" data-stitch-original-src="35c604a4a6ca65ec===../../images/ref_arched_patio.jpg">
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <article class="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2">
+        <span class="font-mono text-xs text-apricot uppercase">01 · Coffee</span>
+        <h2 class="font-headline text-xl font-bold">Manual Brew Bar</h2>
+        <p class="text-sm text-sand/75 text-pretty">From 18-hour cold brews to rum-barrel aged V60s and house jaggery cold foam.</p>
+      </article>
+
+      <article class="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2">
+        <span class="font-mono text-xs text-apricot uppercase">02 · Matcha</span>
+        <h2 class="font-headline text-xl font-bold">Whisked to Order</h2>
+        <p class="text-sm text-sand/75 text-pretty">Ceremonial matcha and roasted hojicha whisked fresh with oat or almond milk options.</p>
+      </article>
+
+      <article class="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2">
+        <span class="font-mono text-xs text-apricot uppercase">03 · Kitchen</span>
+        <h2 class="font-headline text-xl font-bold">Comfort Plates</h2>
+        <p class="text-sm text-sand/75 text-pretty">Thecha three-cheese sandos, crispy Nashville burgers, and espresso-soaked tiramisu.</p>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-sand/15 mt-auto">
+    <div class="max-w-6xl mx-auto px-8 py-6 flex flex-wrap justify-between gap-4 font-mono text-xs text-sand/70">
+      <span>KAFI HOUSE · NEAR BIRLA COLLEGE, KALYAN WEST</span>
+      <span>10:00 AM – 11:30 PM · @KAFI_HOUSE_</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

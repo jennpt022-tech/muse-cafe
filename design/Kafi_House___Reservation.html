@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Table — Kafi House</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1C1917',
+            surface: '#292524',
+            sand: '#F5EFE6',
+            terracotta: '#E05A36',
+            apricot: '#F4A261',
+          },
+          fontFamily: {
+            display: ['"Bitter"', 'serif'],
+            headline: ['"Bitter"', 'serif'],
+            body: ['"Instrument Sans"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-charcoal text-sand font-body min-h-screen flex flex-col">
+
+  <!-- Shared Dark Header -->
+  <header class="border-b border-sand/15">
+    <div class="max-w-6xl mx-auto px-8 py-5 flex items-center justify-between gap-6">
+      <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="font-headline text-2xl font-bold text-sand">kafi house</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8 text-sm font-medium text-sand/80">
+        <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="hover:text-sand">Home</a>
+        <a href="../sunset-menu/SunsetMenu.html" class="hover:text-sand">Menu</a>
+        <a href="../sunset-about/SunsetAbout.html" class="hover:text-sand">About Us</a>
+        <a href="../sunset-blog/SunsetBlog.html" class="hover:text-sand">Blog</a>
+        <a href="../sunset-contact/SunsetContact.html" class="hover:text-sand">Location &amp; Contact</a>
+      </nav>
+      <a href="../sunset-reservation/SunsetReservation.html" aria-current="page" class="bg-terracotta text-charcoal font-semibold text-sm px-5 py-2 rounded-full">Book a Table</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-12 flex flex-col gap-10">
+
+    <section class="flex flex-col gap-3">
+      <span class="font-mono text-xs uppercase tracking-widest text-apricot">Table Reservations</span>
+      <h1 class="font-display text-5xl font-bold">Save your table.</h1>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Reservation Form -->
+      <form id="reserve-form" class="lg:col-span-7 bg-surface rounded-3xl p-8 border border-sand/15 flex flex-col gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="r-date" class="text-sm font-medium">Date</label>
+            <input id="r-date" type="date" value="2026-12-26" required class="bg-charcoal border border-sand/20 rounded-xl px-4 py-2.5 text-sand focus:border-apricot focus:ring-apricot">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="r-guests" class="text-sm font-medium">Guests</label>
+            <select id="r-guests" class="bg-charcoal border border-sand/20 rounded-xl px-4 py-2.5 text-sand focus:border-apricot focus:ring-apricot">
+              <option>2 Guests</option>
+              <option>4 Guests</option>
+              <option>6 Guests</option>
+              <option>8+ Group</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="text-sm font-medium">Time slot</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="slot-btn bg-apricot text-charcoal font-mono text-xs font-semibold px-4 py-2 rounded-full">11:30 AM</button>
+            <button type="button" class="slot-btn bg-charcoal text-sand border border-sand/20 font-mono text-xs font-semibold px-4 py-2 rounded-full">04:00 PM</button>
+            <button type="button" class="slot-btn bg-charcoal text-sand border border-sand/20 font-mono text-xs font-semibold px-4 py-2 rounded-full">07:30 PM</button>
+            <button type="button" class="slot-btn bg-charcoal text-sand border border-sand/20 font-mono text-xs font-semibold px-4 py-2 rounded-full">09:30 PM</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="r-seating" class="text-sm font-medium">Seating preference</label>
+          <select id="r-seating" class="bg-charcoal border border-sand/20 rounded-xl px-4 py-2.5 text-sand focus:border-apricot focus:ring-apricot">
+            <option>Indoor AC (Gallery Wall)</option>
+            <option>Outdoor Palm Patio</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="r-name" class="text-sm font-medium">Full name</label>
+            <input id="r-name" type="text" required placeholder="Rhea Kulkarni" class="bg-charcoal border border-sand/20 rounded-xl px-4 py-2.5 text-sand placeholder-sand/40 focus:border-apricot focus:ring-apricot">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="r-phone" class="text-sm font-medium">Phone number</label>
+            <input id="r-phone" type="tel" required placeholder="+91 98201 44120" class="bg-charcoal border border-sand/20 rounded-xl px-4 py-2.5 text-sand placeholder-sand/40 focus:border-apricot focus:ring-apricot">
+          </div>
+        </div>
+
+        <button type="submit" class="bg-terracotta text-charcoal font-semibold text-sm px-6 py-3 rounded-full w-fit">Confirm Table</button>
+        <p id="reserve-done" hidden class="text-sm text-apricot font-medium">Table held! See you at Kafi House near Birla College.</p>
+      </form>
+
+      <!-- Right Single Patio Image + Policy -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="h-64 rounded-3xl overflow-hidden border border-sand/20">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAW-Vls7YBD2Pm_7tNCbA9SNdUMQC6FRoEBxOghk-zy2gfjezw-KaDoT1Nh4J-EY0XWPrOAFXHCvAbVlMlpCOEWbNQAxUfC99W_ZuGHmV6yWHw08npKs_uOHS1rpYOIosim9Gph4NsW8nCKVygqQc-RB_H0z3QiPjK9uGbM6ZquZvGC1EaIM855bVGAPztCPitSOzoLFu7TAFKm67CyXGX44H2Y9UE3eJPLWgsNQAYkaW8m4w8ff8zALVdDhZ0" alt="Kafi House evening patio seating" class="w-full h-full object-cover" data-stitch-original-src="46ff7d600ccd076d===../../images/minimal_night_patio.jpg">
+        </div>
+        <div class="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2">
+          <h2 class="font-headline text-xl font-bold">Walk-ins &amp; Group Holds</h2>
+          <p class="text-sm text-sand/75 text-pretty">We hold reserved tables for 15 minutes past your booking time. Walk-in seating is always open for solo coffee runs.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-sand/15 mt-auto">
+    <div class="max-w-6xl mx-auto px-8 py-6 flex flex-wrap justify-between gap-4 font-mono text-xs text-sand/70">
+      <span>KAFI HOUSE · NEAR BIRLA COLLEGE, KALYAN WEST</span>
+      <span>10:00 AM – 11:30 PM · @KAFI_HOUSE_</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slots = document.querySelectorAll('.slot-btn');
+      slots.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          slots.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('bg-apricot', on);
+            b.classList.toggle('text-charcoal', on);
+            b.classList.toggle('bg-charcoal', !on);
+            b.classList.toggle('text-sand', !on);
+            b.classList.toggle('border', !on);
+            b.classList.toggle('border-sand/20', !on);
+          });
+        });
+      });
+      document.getElementById('reserve-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('reserve-done').removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Kafi House</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1C1917',
+            surface: '#292524',
+            sand: '#F5EFE6',
+            terracotta: '#E05A36',
+            apricot: '#F4A261',
+          },
+          fontFamily: {
+            display: ['"Bitter"', 'serif'],
+            headline: ['"Bitter"', 'serif'],
+            body: ['"Instrument Sans"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-charcoal text-sand font-body min-h-screen flex flex-col">
+
+  <!-- Shared Dark Header -->
+  <header class="border-b border-sand/15">
+    <div class="max-w-6xl mx-auto px-8 py-5 flex items-center justify-between gap-6">
+      <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="font-headline text-2xl font-bold text-sand">kafi house</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8 text-sm font-medium text-sand/80">
+        <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="hover:text-sand">Home</a>
+        <a href="../sunset-menu/SunsetMenu.html" aria-current="page" class="text-apricot font-semibold">Menu</a>
+        <a href="../sunset-about/SunsetAbout.html" class="hover:text-sand">About Us</a>
+        <a href="../sunset-blog/SunsetBlog.html" class="hover:text-sand">Blog</a>
+        <a href="../sunset-contact/SunsetContact.html" class="hover:text-sand">Location &amp; Contact</a>
+      </nav>
+      <a href="../sunset-reservation/SunsetReservation.html" class="bg-apricot text-charcoal font-semibold text-sm px-5 py-2 rounded-full">Book a Table</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-12 flex flex-col gap-10">
+
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="flex flex-col gap-3">
+        <span class="font-mono text-xs uppercase tracking-widest text-apricot">All-Day Menu · Kalyan West</span>
+        <h1 class="font-display text-5xl font-bold text-balance">Poured &amp; plated fresh.</h1>
+      </div>
+
+      <div role="tablist" aria-label="Menu categories" class="flex flex-wrap gap-2">
+        <button type="button" data-cat="all" class="sm-tab bg-terracotta text-charcoal font-semibold text-sm px-4 py-2 rounded-full">All</button>
+        <button type="button" data-cat="coffee" class="sm-tab bg-surface text-sand border border-sand/15 font-semibold text-sm px-4 py-2 rounded-full">Coffee &amp; Brews</button>
+        <button type="button" data-cat="matcha" class="sm-tab bg-surface text-sand border border-sand/15 font-semibold text-sm px-4 py-2 rounded-full">Matcha &amp; Frappes</button>
+        <button type="button" data-cat="food" class="sm-tab bg-surface text-sand border border-sand/15 font-semibold text-sm px-4 py-2 rounded-full">Plates &amp; Sandos</button>
+        <button type="button" data-cat="desserts" class="sm-tab bg-surface text-sand border border-sand/15 font-semibold text-sm px-4 py-2 rounded-full">Desserts</button>
+      </div>
+    </section>
+
+    <!-- Single Hero Menu Image -->
+    <div class="w-full h-72 rounded-3xl overflow-hidden border border-sand/20">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaKQXPuqdBUsRGYGkXBw3_tJj9VIDVrTPU5i-eCDwYo3j85-qtSGNn8RhcR0lhCBNx51e8PGTKoePYTAq6TvtmcTzpTywRo-Me5_2EUNd7qvUEaGmlv9wbj1SO4_4K2x0tR1N_I33rp15Bmb0dAHEYyW5dQBD-aOyucDh0w8f4HJotjAd9j-fWA9Z_51D38dBbPe6FfX36-sG8ma4_2_ygzfLMYYp9N6QUb2bigTGiTWtkYkky" alt="Iced coffee and ceremonial matcha latte at Kafi House" class="w-full h-full object-cover" data-stitch-original-src="a1e758b026e7678e===../../images/ref_iced_duo.jpg">
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="flex flex-col gap-10">
+      <section data-cat="coffee" class="sm-section flex flex-col gap-4">
+        <h2 class="font-headline text-2xl font-bold border-b border-sand/15 pb-3">Coffee &amp; Manual Brews</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Double Espresso</h3><p class="text-sm text-sand/75">Rich, bold double shot of house-roasted espresso.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹119</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Tiramisu Latte</h3><p class="text-sm text-sand/75">Double espresso iced latte with mascarpone cold foam.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹290</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Jaggery Cold Foam</h3><p class="text-sm text-sand/75">Iced double espresso topped with house jaggery foam.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹250</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">V60 Pourover</h3><p class="text-sm text-sand/75">Classic orange blossom or rum-barrel aged beans.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹249 / ₹279</span>
+          </div>
+        </div>
+      </section>
+
+      <section data-cat="matcha" class="sm-section flex flex-col gap-4">
+        <h2 class="font-headline text-2xl font-bold border-b border-sand/15 pb-3">Whisked Matcha &amp; Frappes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Berry Matcha</h3><p class="text-sm text-sand/75">Freshly whisked matcha with berry puree &amp; milk.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹269</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Birthday Matcha</h3><p class="text-sm text-sand/75">Whisked matcha topped with sweet butter cold foam.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹289</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Cookie Crumble Frappe</h3><p class="text-sm text-sand/75">Blended coffee frappe loaded with cookie crunch.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹249</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Hojicha</h3><p class="text-sm text-sand/75">Roasted green tea whisked with chilled creamy milk.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹279</span>
+          </div>
+        </div>
+      </section>
+
+      <section data-cat="food" class="sm-section flex flex-col gap-4">
+        <h2 class="font-headline text-2xl font-bold border-b border-sand/15 pb-3">Plates, Sourdough &amp; Burgers</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Truffle Fries</h3><p class="text-sm text-sand/75">Golden crinkle-cut fries with truffle oil &amp; parmesan.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹229</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Pesto Sando</h3><p class="text-sm text-sand/75">House basil pesto, melty cheese &amp; paneer or chicken.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹249 / ₹279</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Nashville Burger</h3><p class="text-sm text-sand/75">Crispy paneer or chicken patty with spicy glaze &amp; slaw.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹269 / ₹289</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Truffle &amp; Avo Sourdough</h3><p class="text-sm text-sand/75">Sourdough topped with avocado, truffle &amp; balsamic.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹289</span>
+          </div>
+        </div>
+      </section>
+
+      <section data-cat="desserts" class="sm-section flex flex-col gap-4">
+        <h2 class="font-headline text-2xl font-bold border-b border-sand/15 pb-3">Bakery &amp; Desserts</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Inhouse Tiramisu</h3><p class="text-sm text-sand/75">Coffee-soaked mascarpone &amp; cocoa.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹319</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">House Croissant</h3><p class="text-sm text-sand/75">Flaky, buttery croissant baked fresh.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹219</span>
+          </div>
+          <div class="bg-surface rounded-2xl p-5 border border-sand/15 flex justify-between items-baseline gap-4">
+            <div><h3 class="font-semibold">Affogato</h3><p class="text-sm text-sand/75">Double espresso over vanilla bean scoop.</p></div>
+            <span class="font-mono text-sm font-semibold text-apricot tabular-nums shrink-0">₹225</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-sand/15 mt-auto">
+    <div class="max-w-6xl mx-auto px-8 py-6 flex flex-wrap justify-between gap-4 font-mono text-xs text-sand/70">
+      <span>KAFI HOUSE · NEAR BIRLA COLLEGE, KALYAN WEST</span>
+      <span>10:00 AM – 11:30 PM · @KAFI_HOUSE_</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.sm-tab');
+      const sections = document.querySelectorAll('.sm-section');
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          const cat = t.getAttribute('data-cat');
+          tabs.forEach((x) => {
+            const on = x === t;
+            x.classList.toggle('bg-terracotta', on);
+            x.classList.toggle('text-charcoal', on);
+            x.classList.toggle('bg-surface', !on);
+            x.classList.toggle('text-sand', !on);
+          });
+          sections.forEach((s) => {
+            if (cat === 'all' || s.getAttribute('data-cat') === cat) s.removeAttribute('hidden');
+            else s.setAttribute('hidden', '');
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

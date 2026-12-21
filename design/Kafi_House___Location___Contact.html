@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location &amp; Contact — Kafi House</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1C1917',
+            surface: '#292524',
+            sand: '#F5EFE6',
+            terracotta: '#E05A36',
+            apricot: '#F4A261',
+          },
+          fontFamily: {
+            display: ['"Bitter"', 'serif'],
+            headline: ['"Bitter"', 'serif'],
+            body: ['"Instrument Sans"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-charcoal text-sand font-body min-h-screen flex flex-col">
+
+  <!-- Shared Dark Header -->
+  <header class="border-b border-sand/15">
+    <div class="max-w-6xl mx-auto px-8 py-5 flex items-center justify-between gap-6">
+      <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="font-headline text-2xl font-bold text-sand">kafi house</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8 text-sm font-medium text-sand/80">
+        <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="hover:text-sand">Home</a>
+        <a href="../sunset-menu/SunsetMenu.html" class="hover:text-sand">Menu</a>
+        <a href="../sunset-about/SunsetAbout.html" class="hover:text-sand">About Us</a>
+        <a href="../sunset-blog/SunsetBlog.html" class="hover:text-sand">Blog</a>
+        <a href="../sunset-contact/SunsetContact.html" aria-current="page" class="text-apricot font-semibold">Location &amp; Contact</a>
+      </nav>
+      <a href="../sunset-reservation/SunsetReservation.html" class="bg-apricot text-charcoal font-semibold text-sm px-5 py-2 rounded-full">Book a Table</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-12 flex flex-col gap-10">
+
+    <section class="flex flex-col gap-3">
+      <span class="font-mono text-xs uppercase tracking-widest text-apricot">Visit Us</span>
+      <h1 class="font-display text-5xl font-bold">Find us in Kalyan West.</h1>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Info + Single Storefront Image -->
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <div class="h-64 rounded-3xl overflow-hidden border border-sand/20">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrArKI-h3alhZR2oqS_jSYzcK1sPtZhYgI6TT9eAlaY3KGp4EUTGRMkh_rMDV-cf3at9NKNwkAlCdfRb-MuayQtxPeoSHCauyNic289agly0tBvv_s7yROtAL1izFSn_2Vb9NBviXHiFXNbOkLrnZLr5Cwfc1pHPQ38SCvniucyaTg-Lqjwaa7AW6oZGDrriBe1lzFMl1_SU2oJbENKUBrn8KQRMgK7LV-Xw5depwgoQ2-Db7czJS3CK" alt="Kafi House storefront at night" class="w-full h-full object-cover" data-stitch-original-src="ba523b24a9561a7c===../../images/ref_storefront.jpg">
+        </div>
+
+        <div class="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-4">
+          <div>
+            <span class="font-mono text-xs text-apricot uppercase">Address</span>
+            <p class="text-base font-medium mt-1">Near Birla College, behind Saffron Saga, Kalyan West, Maharashtra 421301</p>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <span class="font-mono text-xs text-apricot uppercase">Hours</span>
+              <p class="text-sm mt-1">Daily · 10:00 AM – 11:30 PM</p>
+            </div>
+            <div>
+              <span class="font-mono text-xs text-apricot uppercase">Social</span>
+              <p class="text-sm mt-1">@kafi_house_</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Contact Form -->
+      <form id="contact-form" class="lg:col-span-6 bg-surface rounded-3xl p-8 border border-sand/15 flex flex-col gap-5">
+        <h2 class="font-headline text-2xl font-bold">Send a note</h2>
+        <div class="flex flex-col gap-1.5">
+          <label for="c-name" class="text-sm font-medium">Your name</label>
+          <input id="c-name" type="text" required placeholder="Aarav Deshmukh" class="bg-charcoal border border-sand/20 rounded-xl px-4 py-2.5 text-sand placeholder-sand/40 focus:border-apricot focus:ring-apricot">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="c-email" class="text-sm font-medium">Email or phone</label>
+          <input id="c-email" type="text" required placeholder="+91 98201 44120" class="bg-charcoal border border-sand/20 rounded-xl px-4 py-2.5 text-sand placeholder-sand/40 focus:border-apricot focus:ring-apricot">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="c-msg" class="text-sm font-medium">Message</label>
+          <textarea id="c-msg" rows="4" required placeholder="Private event, feedback, or coffee order inquiry..." class="bg-charcoal border border-sand/20 rounded-xl px-4 py-2.5 text-sand placeholder-sand/40 focus:border-apricot focus:ring-apricot"></textarea>
+        </div>
+        <button type="submit" class="bg-terracotta text-charcoal font-semibold text-sm px-6 py-3 rounded-full w-fit">Send Message</button>
+        <p id="contact-done" hidden class="text-sm text-apricot font-medium">Thanks! We got your message and will reply shortly.</p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-sand/15 mt-auto">
+    <div class="max-w-6xl mx-auto px-8 py-6 flex flex-wrap justify-between gap-4 font-mono text-xs text-sand/70">
+      <span>KAFI HOUSE · NEAR BIRLA COLLEGE, KALYAN WEST</span>
+      <span>10:00 AM – 11:30 PM · @KAFI_HOUSE_</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('contact-done').removeAttribute('hidden');
+    });
+  </script>
+
+
+</body></html>

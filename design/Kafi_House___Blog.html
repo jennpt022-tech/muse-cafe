@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Kafi House</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1C1917',
+            surface: '#292524',
+            sand: '#F5EFE6',
+            terracotta: '#E05A36',
+            apricot: '#F4A261',
+          },
+          fontFamily: {
+            display: ['"Bitter"', 'serif'],
+            headline: ['"Bitter"', 'serif'],
+            body: ['"Instrument Sans"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-charcoal text-sand font-body min-h-screen flex flex-col">
+
+  <!-- Shared Dark Header -->
+  <header class="border-b border-sand/15">
+    <div class="max-w-6xl mx-auto px-8 py-5 flex items-center justify-between gap-6">
+      <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="font-headline text-2xl font-bold text-sand">kafi house</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8 text-sm font-medium text-sand/80">
+        <a href="../concept-sunset-charcoal/ConceptSunsetCharcoal.html" class="hover:text-sand">Home</a>
+        <a href="../sunset-menu/SunsetMenu.html" class="hover:text-sand">Menu</a>
+        <a href="../sunset-about/SunsetAbout.html" class="hover:text-sand">About Us</a>
+        <a href="../sunset-blog/SunsetBlog.html" aria-current="page" class="text-apricot font-semibold">Blog</a>
+        <a href="../sunset-contact/SunsetContact.html" class="hover:text-sand">Location &amp; Contact</a>
+      </nav>
+      <a href="../sunset-reservation/SunsetReservation.html" class="bg-apricot text-charcoal font-semibold text-sm px-5 py-2 rounded-full">Book a Table</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-12 flex flex-col gap-10">
+
+    <section class="flex flex-col gap-3">
+      <span class="font-mono text-xs uppercase tracking-widest text-apricot">The Kafi Journal</span>
+      <h1 class="font-display text-5xl font-bold">Brew notes &amp; cafe stories.</h1>
+    </section>
+
+    <!-- Single Featured Image + Lead Article -->
+    <section class="bg-surface rounded-3xl border border-sand/15 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-6 h-72 lg:h-auto">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdZFDQb8sjR551Q7vl33BnyVF54CB_YTn_oEVSrkw51wbvcV83-yPKy0NEZsCLA3fgHWs4xZ4pW5YZZRXouNVqudl94SA_sW0MQOUQiDpCFQb3G-tthtpugDE9MCNkaOD2jWp2o1sruonHH-p9slXZLJLzLeOhR9WwyM91YSWO-rwNpwUzSlwdJcF_VH9MqM5D9etMn8s4Z5zI-R5RDnOaiiZHJKkA-tEk5QTUDIFRDs3zyIA9S31XNv8" alt="Berry Matcha on flower coaster" class="w-full h-full object-cover" data-stitch-original-src="63f719761227eb26===../../images/ref_berry_coaster.jpg">
+      </div>
+      <div class="lg:col-span-6 p-8 flex flex-col justify-center gap-4">
+        <span class="font-mono text-xs text-apricot uppercase">Matcha Bar · 3 min read</span>
+        <h2 class="font-headline text-3xl font-bold text-balance">Why we whisk every matcha bowl to order.</h2>
+        <p class="text-sm text-sand/80 text-pretty">
+          No pre-mixed syrups or shortcuts—just a bamboo chasen, 75°C water, ceremonial grade leaves, and house berry compote layered fresh for every glass.
+        </p>
+      </div>
+    </section>
+
+    <!-- Text-Only Article Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <article class="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2">
+        <span class="font-mono text-xs text-apricot">Manual Brews · 4 min</span>
+        <h3 class="font-headline text-xl font-bold">V60 vs. AeroPress: pick your cup</h3>
+        <p class="text-sm text-sand/75 text-pretty">How our orange blossom and rum-barrel aged beans taste across different brewers.</p>
+      </article>
+
+      <article class="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2">
+        <span class="font-mono text-xs text-apricot">Kitchen · 2 min</span>
+        <h3 class="font-headline text-xl font-bold">Behind the Thecha Three Cheese Sando</h3>
+        <p class="text-sm text-sand/75 text-pretty">Pairing spicy Maharashtrian peanut thecha with three melty cheeses on sourdough.</p>
+      </article>
+
+      <article class="bg-surface rounded-2xl p-6 border border-sand/15 flex flex-col gap-2">
+        <span class="font-mono text-xs text-apricot">Kalyan · 3 min</span>
+        <h3 class="font-headline text-xl font-bold">Building a late-night hangout near Birla College</h3>
+        <p class="text-sm text-sand/75 text-pretty">Why we keep the espresso machine running and fairy lights glowing until 11:30 PM.</p>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-sand/15 mt-auto">
+    <div class="max-w-6xl mx-auto px-8 py-6 flex flex-wrap justify-between gap-4 font-mono text-xs text-sand/70">
+      <span>KAFI HOUSE · NEAR BIRLA COLLEGE, KALYAN WEST</span>
+      <span>10:00 AM – 11:30 PM · @KAFI_HOUSE_</span>
+    </div>
+  </footer>
+
+
+
+</body></html>
