@@ -5,18 +5,23 @@ import {
   CAFE_JSON_LD,
   PAGE_PATHS,
   PAGE_SEO,
+  getBlogPostBySlug,
+  getBlogPostJsonLd,
+  getBlogPostPath,
+  getBlogPostSeo,
   type MenuCategory,
   type PageId,
 } from './data/museData';
 import { AboutPage } from './pages/AboutPage';
 import { BlogPage } from './pages/BlogPage';
+import { BlogPostPage } from './pages/BlogPostPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ReservationPage } from './pages/ReservationPage';
 
-const PATH_TO_PAGE: Record<string, PageId> = {
+const PATH_TO_PAGE: Record<string, Exclude<PageId, 'not-found'>> = {
   '/': 'home',
   '/index.html': 'home',
   '/menu': 'menu',
@@ -26,16 +31,37 @@ const PATH_TO_PAGE: Record<string, PageId> = {
   '/book-a-table': 'book-a-table',
 };
 
+interface RouteState {
+  page: PageId;
+  blogSlug: string | null;
+}
+
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
   const cleaned = pathname.replace(/\/+$/, '').toLowerCase();
   return cleaned || '/';
 }
 
-function readPageFromLocation(): PageId {
-  if (typeof window === 'undefined') return 'home';
+function readRouteFromLocation(): RouteState {
+  if (typeof window === 'undefined') {
+    return { page: 'home', blogSlug: null };
+  }
   const normalized = normalizePath(window.location.pathname);
-  return PATH_TO_PAGE[normalized] ?? 'not-found';
+
+  if (normalized.startsWith('/blog/')) {
+    const slug = normalized.slice('/blog/'.length);
+    if (getBlogPostBySlug(slug)) {
+      return { page: 'blog', blogSlug: slug };
+    }
+    return { page: 'not-found', blogSlug: null };
+  }
+
+  const matched = PATH_TO_PAGE[normalized];
+  if (matched) {
+    return { page: matched, blogSlug: null };
+  }
+
+  return { page: 'not-found', blogSlug: null };
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -63,14 +89,14 @@ function upsertCanonical(href: string) {
   link.setAttribute('href', href);
 }
 
-function syncJsonLd(include: boolean) {
+function syncJsonLd(payload: Record<string, unknown> | null) {
   const id = 'muse-cafe-json-ld';
   const existing = document.getElementById(id);
-  if (include) {
+  if (payload) {
     const script = existing ?? document.createElement('script');
     script.id = id;
     script.setAttribute('type', 'application/ld+json');
-    script.textContent = JSON.stringify(CAFE_JSON_LD);
+    script.textContent = JSON.stringify(payload);
     if (!existing) document.head.appendChild(script);
   } else if (existing) {
     existing.remove();
@@ -79,19 +105,31 @@ function syncJsonLd(include: boolean) {
 
 interface AppProps {
   initialPage?: PageId;
+  initialBlogSlug?: string | null;
 }
 
-export default function App({ initialPage }: AppProps = {}) {
-  const [currentPage, setCurrentPage] = useState<PageId>(
-    () => initialPage ?? readPageFromLocation()
-  );
+export default function App({ initialPage, initialBlogSlug }: AppProps = {}) {
+  const [route, setRoute] = useState<RouteState>(() => {
+    if (initialPage) {
+      return { page: initialPage, blogSlug: initialBlogSlug ?? null };
+    }
+    return readRouteFromLocation();
+  });
   const [menuCategory, setMenuCategory] = useState<MenuCategory>('all');
 
+  const activeArticle =
+    route.page === 'blog' ? getBlogPostBySlug(route.blogSlug) : undefined;
+
   useEffect(() => {
-    const seo = PAGE_SEO[currentPage];
+    const seo = activeArticle
+      ? getBlogPostSeo(activeArticle)
+      : PAGE_SEO[route.page];
+    const ogType = activeArticle ? 'article' : 'website';
+
     document.title = seo.title;
     upsertMeta('name', 'description', seo.description);
     upsertCanonical(seo.canonical);
+    upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:title', seo.title);
     upsertMeta('property', 'og:description', seo.description);
     upsertMeta('property', 'og:url', seo.canonical);
@@ -99,17 +137,25 @@ export default function App({ initialPage }: AppProps = {}) {
     upsertMeta('name', 'twitter:title', seo.title);
     upsertMeta('name', 'twitter:description', seo.description);
     upsertMeta('name', 'twitter:image', seo.ogImage);
+
     if (seo.robots) {
       upsertMeta('name', 'robots', seo.robots);
     } else {
       removeMeta('name', 'robots');
     }
-    syncJsonLd(Boolean(seo.includeJsonLd));
-  }, [currentPage]);
+
+    if (activeArticle) {
+      syncJsonLd(getBlogPostJsonLd(activeArticle));
+    } else if (seo.includeJsonLd) {
+      syncJsonLd(CAFE_JSON_LD);
+    } else {
+      syncJsonLd(null);
+    }
+  }, [route.page, activeArticle]);
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPage(readPageFromLocation());
+      setRoute(readRouteFromLocation());
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -117,40 +163,62 @@ export default function App({ initialPage }: AppProps = {}) {
 
   const navigate = useCallback((page: PageId, category?: MenuCategory) => {
     if (page === 'not-found') {
-      setCurrentPage('not-found');
+      setRoute({ page: 'not-found', blogSlug: null });
       return;
     }
     if (page === 'menu' && category) {
       setMenuCategory(category);
     }
     const targetPath = PAGE_PATHS[page];
-    setCurrentPage(page);
+    setRoute({ page, blogSlug: null });
     if (normalizePath(window.location.pathname) !== targetPath) {
-      window.history.pushState({ page }, '', targetPath);
+      window.history.pushState({ page, blogSlug: null }, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const openBlogPost = useCallback((slug: string) => {
+    if (!getBlogPostBySlug(slug)) {
+      setRoute({ page: 'not-found', blogSlug: null });
+      return;
+    }
+    const targetPath = getBlogPostPath(slug);
+    setRoute({ page: 'blog', blogSlug: slug });
+    if (normalizePath(window.location.pathname) !== targetPath) {
+      window.history.pushState({ page: 'blog', blogSlug: slug }, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   return (
     <div className="bg-charcoal text-sand font-body min-h-screen flex flex-col">
-      <SiteHeader currentPage={currentPage} onNavigate={navigate} />
+      <SiteHeader currentPage={route.page} onNavigate={navigate} />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-6 md:px-8 py-10 md:py-12">
-        {currentPage === 'home' && <HomePage onNavigate={navigate} />}
-        {currentPage === 'menu' && (
+        {route.page === 'home' && <HomePage onNavigate={navigate} />}
+        {route.page === 'menu' && (
           <MenuPage
             activeCategory={menuCategory}
             onCategoryChange={setMenuCategory}
             onNavigate={navigate}
           />
         )}
-        {currentPage === 'about' && <AboutPage onNavigate={navigate} />}
-        {currentPage === 'blog' && <BlogPage onNavigate={navigate} />}
-        {currentPage === 'contact' && <ContactPage onNavigate={navigate} />}
-        {currentPage === 'book-a-table' && (
+        {route.page === 'about' && <AboutPage onNavigate={navigate} />}
+        {route.page === 'blog' && activeArticle && (
+          <BlogPostPage
+            article={activeArticle}
+            onNavigate={navigate}
+            onOpenPost={openBlogPost}
+          />
+        )}
+        {route.page === 'blog' && !activeArticle && (
+          <BlogPage onNavigate={navigate} onOpenPost={openBlogPost} />
+        )}
+        {route.page === 'contact' && <ContactPage onNavigate={navigate} />}
+        {route.page === 'book-a-table' && (
           <ReservationPage onNavigate={navigate} />
         )}
-        {currentPage === 'not-found' && <NotFoundPage onNavigate={navigate} />}
+        {route.page === 'not-found' && <NotFoundPage onNavigate={navigate} />}
       </main>
 
       <SiteFooter onNavigate={navigate} />

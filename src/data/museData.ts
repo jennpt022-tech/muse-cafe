@@ -407,7 +407,10 @@ export interface BlogArticle {
   id: string;
   category: string;
   readTime: string;
+  publishedDate: string;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
   excerpt: string;
   mainKeyword: string;
   featured?: boolean;
@@ -424,7 +427,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'best-cafes-kalyan-work-study',
     category: 'Work & Study',
     readTime: '4 min read',
+    publishedDate: '2026-12-20',
     title: 'Best Cafes in Kalyan for Work, Study & Slow Mornings',
+    seoTitle: 'Best Cafes in Kalyan for Work & Study | Muse Cafe',
+    seoDescription:
+      'Discover the best cafes in Kalyan for work, study, and slow mornings. Find quiet seating, steady Wi-Fi, and specialty coffee at Muse Cafe.',
     excerpt:
       'Looking for cafes in Kalyan for work or a quiet cafe in Kalyan with steady Wi-Fi, calm playlists, and proper coffee? Here is how to pick the right table for deep focus.',
     mainKeyword: 'cafes in kalyan for work',
@@ -437,7 +444,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     notes: [
       { label: 'Focus Hours', value: 'Weekdays · 10 AM – 4 PM' },
-      { label: 'Keywords', value: 'Quiet & Wi-Fi cafe Kalyan' },
+      { label: 'Atmosphere', value: 'Quiet seating & Wi-Fi' },
       { label: 'Best Seat', value: 'Indoor AC Gallery Wall' },
     ],
     relatedPage: 'book-a-table',
@@ -447,7 +454,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'specialty-coffee-cold-brews-kalyan',
     category: 'Specialty Coffee',
     readTime: '4 min read',
+    publishedDate: '2026-12-18',
     title: 'A Local’s Guide to Specialty Coffee & Cold Brews in Kalyan',
+    seoTitle: 'Specialty Coffee & Cold Brews in Kalyan | Muse Cafe',
+    seoDescription:
+      'A local guide to specialty coffee in Kalyan—from V60 pourovers to iced Tiramisu Latte and Jaggery Cold Foam at Muse Cafe.',
     excerpt:
       'From V60 pourovers to smooth cold coffee in Kalyan, explore what makes specialty coffee in Kalyan worth skipping instant syrup for.',
     mainKeyword: 'specialty coffee in kalyan',
@@ -470,7 +481,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'budget-date-night-kalyan-cafe',
     category: 'Date Night',
     readTime: '3 min read',
+    publishedDate: '2026-12-15',
     title: 'Budget-Friendly Date Night & Hangout Ideas at a Kalyan Cafe',
+    seoTitle: 'Date Night & Hangout Ideas in Kalyan | Muse Cafe',
+    seoDescription:
+      'Plan a cozy, budget-friendly date night at Muse Cafe in Kalyan with patio fairy lights, shared plates, and late-night desserts.',
     excerpt:
       'Warm fairy lights, palm patio seating, and shared plates under ₹1,000—discover why a cozy couple cafe in Kalyan beats crowded malls.',
     mainKeyword: 'couple cafe in kalyan',
@@ -492,10 +507,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'espresso-pairings-croissants-desserts',
     category: 'Pairings & Kitchen',
     readTime: '3 min read',
+    publishedDate: '2026-12-12',
     title: 'What to Pair With Your Espresso: Croissants, Sandwiches & Desserts',
+    seoTitle: 'What to Pair With Espresso in Kalyan | Muse Cafe',
+    seoDescription:
+      'Pair bold espresso shots with flaky croissants, savory sandos, and desserts in Kalyan at Muse Cafe near Birla College.',
     excerpt:
       'Match bold shots with flaky breakfast cafe plates, savory cafe snacks in Kalyan, and rich late-night desserts in Kalyan.',
     mainKeyword: 'cafe snacks in kalyan',
+    image: IMAGES.archedPatio,
     body: [
       'Bitterness and richness balance each other best on the plate. A bright Double Espresso cuts cleanly through the buttery layers of a warm House Croissant (₹219), making it an easy breakfast cafe Kalyan ritual.',
       'For savory cafe snacks in Kalyan during afternoon catch-ups, the spicy Nashville Burger and herb-forward Pesto Sando stand up well to iced coffee and Hojicha lattes.',
@@ -514,10 +534,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'host-birthdays-brunches-meetups-kalyan',
     category: 'Group Meetups',
     readTime: '3 min read',
+    publishedDate: '2026-12-08',
     title: 'How to Host Small Birthdays, Brunches & Group Meetups in Kalyan',
+    seoTitle: 'Host Birthdays & Brunches in Kalyan | Muse Cafe',
+    seoDescription:
+      'Tips for hosting small birthdays, brunches, and group meetups at Muse Cafe in Kalyan—table booking, seating, and group spreads.',
     excerpt:
       'Planning a relaxed celebration at a party cafe in Kalyan? Here is how table booking and group dining work for 4 to 8+ guests.',
     mainKeyword: 'party cafe in kalyan',
+    image: IMAGES.storefrontNight,
     body: [
       'Intimate milestones feel warmer at a cozy party cafe in Kalyan than in loud banquet halls. Whether you are planning a Sunday brunch, college farewell, or small birthday dinner, reserve your table early so we can join seating together.',
       'For smooth table booking in Kalyan, pick your preferred slot—11:30 AM for sunlit brunch or 07:30 PM and 09:30 PM for evening patio lighting—and note your group size (4, 6, or 8+ guests).',
@@ -532,6 +557,55 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedCta: 'Ask about group seating',
   },
 ];
+
+export function getBlogPostPath(slug: string): string {
+  return `/blog/${slug}`;
+}
+
+export function getBlogPostBySlug(slug: string | null | undefined): BlogArticle | undefined {
+  if (!slug) return undefined;
+  return BLOG_ARTICLES.find((article) => article.id === slug);
+}
+
+export function getBlogPostSeo(article: BlogArticle): PageSeo {
+  const canonical = `${SITE_URL}${getBlogPostPath(article.id)}`;
+  const image = article.image ?? IMAGES.berryMatcha;
+  return {
+    title: article.seoTitle,
+    description: article.seoDescription,
+    canonical,
+    ogImage: `${SITE_URL}${image.src}`,
+  };
+}
+
+export function getBlogPostJsonLd(article: BlogArticle) {
+  const canonical = `${SITE_URL}${getBlogPostPath(article.id)}`;
+  const image = article.image ?? IMAGES.berryMatcha;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.seoDescription,
+    image: `${SITE_URL}${image.src}`,
+    datePublished: article.publishedDate,
+    dateModified: article.publishedDate,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonical,
+    },
+    author: {
+      '@type': 'Organization',
+      name: 'Muse Cafe',
+      url: `${SITE_URL}/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Muse Cafe',
+      url: `${SITE_URL}/`,
+    },
+    keywords: article.mainKeyword,
+  };
+}
 
 export const TIME_SLOTS = ['11:30 AM', '04:00 PM', '07:30 PM', '09:30 PM'] as const;
 

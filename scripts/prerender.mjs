@@ -7,7 +7,7 @@ const ROOT_DIR = process.cwd();
 const DIST_DIR = path.resolve(ROOT_DIR, 'dist');
 const SSR_OUT_DIR = path.resolve(ROOT_DIR, 'dist-server');
 
-const ROUTES = [
+const CORE_ROUTES = [
   { page: 'home', outFile: 'index.html' },
   { page: 'menu', outFile: 'menu/index.html' },
   { page: 'about', outFile: 'about/index.html' },
@@ -27,10 +27,7 @@ function escapeHtml(value) {
 
 function replaceMetaTag(html, attr, key, content) {
   const escaped = escapeHtml(content);
-  const pattern = new RegExp(
-    `<meta\\s+[^>]*${attr}="${key}"[^>]*>`,
-    'i'
-  );
+  const pattern = new RegExp(`<meta\\s+[^>]*${attr}="${key}"[^>]*>`, 'i');
   const tag = `<meta ${attr}="${key}" content="${escaped}" />`;
   if (pattern.test(html)) {
     return html.replace(pattern, tag);
@@ -46,6 +43,37 @@ function replaceCanonical(html, href) {
     return html.replace(pattern, tag);
   }
   return html.replace('</head>', `    ${tag}\n  </head>`);
+}
+
+function renderHtml(template, { seo, appHtml, ogType, jsonLd }) {
+  let html = template;
+  html = html.replace(
+    /<title>[\s\S]*?<\/title>/i,
+    `<title>${escapeHtml(seo.title)}</title>`
+  );
+  html = replaceMetaTag(html, 'name', 'description', seo.description);
+  html = replaceCanonical(html, seo.canonical);
+  html = replaceMetaTag(html, 'property', 'og:type', ogType);
+  html = replaceMetaTag(html, 'property', 'og:title', seo.title);
+  html = replaceMetaTag(html, 'property', 'og:description', seo.description);
+  html = replaceMetaTag(html, 'property', 'og:url', seo.canonical);
+  html = replaceMetaTag(html, 'property', 'og:image', seo.ogImage);
+  html = replaceMetaTag(html, 'name', 'twitter:title', seo.title);
+  html = replaceMetaTag(html, 'name', 'twitter:description', seo.description);
+  html = replaceMetaTag(html, 'name', 'twitter:image', seo.ogImage);
+
+  if (seo.robots) {
+    html = replaceMetaTag(html, 'name', 'robots', seo.robots);
+  }
+
+  const jsonLdBlock = jsonLd
+    ? `<script id="muse-cafe-json-ld" type="application/ld+json">${JSON.stringify(
+        jsonLd
+      )}</script>`
+    : '';
+  html = html.replace('<!--seo-json-ld-->', jsonLdBlock);
+  html = html.replace('<!--app-html-->', appHtml);
+  return html;
 }
 
 async function run() {
@@ -72,46 +100,49 @@ async function run() {
   const serverEntryUrl = pathToFileURL(
     path.join(SSR_OUT_DIR, 'entry-server.mjs')
   ).href;
-  const { renderPage, PAGE_SEO, CAFE_JSON_LD } = await import(serverEntryUrl);
+  const {
+    renderPage,
+    PAGE_SEO,
+    CAFE_JSON_LD,
+    BLOG_ARTICLES,
+    getBlogPostSeo,
+    getBlogPostJsonLd,
+  } = await import(serverEntryUrl);
 
-  for (const route of ROUTES) {
+  for (const route of CORE_ROUTES) {
     const seo = PAGE_SEO[route.page];
     const appHtml = renderPage(route.page);
-
-    let html = template;
-    html = html.replace(
-      /<title>[\s\S]*?<\/title>/i,
-      `<title>${escapeHtml(seo.title)}</title>`
-    );
-    html = replaceMetaTag(html, 'name', 'description', seo.description);
-    html = replaceCanonical(html, seo.canonical);
-    html = replaceMetaTag(html, 'property', 'og:title', seo.title);
-    html = replaceMetaTag(html, 'property', 'og:description', seo.description);
-    html = replaceMetaTag(html, 'property', 'og:url', seo.canonical);
-    html = replaceMetaTag(html, 'property', 'og:image', seo.ogImage);
-    html = replaceMetaTag(html, 'name', 'twitter:title', seo.title);
-    html = replaceMetaTag(html, 'name', 'twitter:description', seo.description);
-    html = replaceMetaTag(html, 'name', 'twitter:image', seo.ogImage);
-
-    if (seo.robots) {
-      html = replaceMetaTag(html, 'name', 'robots', seo.robots);
-    }
-
-    const jsonLdBlock = seo.includeJsonLd
-      ? `<script id="muse-cafe-json-ld" type="application/ld+json">${JSON.stringify(
-          CAFE_JSON_LD
-        )}</script>`
-      : '';
-    html = html.replace('<!--seo-json-ld-->', jsonLdBlock);
-    html = html.replace('<!--app-html-->', appHtml);
+    const html = renderHtml(template, {
+      seo,
+      appHtml,
+      ogType: 'website',
+      jsonLd: seo.includeJsonLd ? CAFE_JSON_LD : null,
+    });
 
     const outPath = path.join(DIST_DIR, route.outFile);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, html, 'utf-8');
   }
 
+  for (const article of BLOG_ARTICLES) {
+    const seo = getBlogPostSeo(article);
+    const appHtml = renderPage('blog', article.id);
+    const html = renderHtml(template, {
+      seo,
+      appHtml,
+      ogType: 'article',
+      jsonLd: getBlogPostJsonLd(article),
+    });
+
+    const outPath = path.join(DIST_DIR, 'blog', article.id, 'index.html');
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, html, 'utf-8');
+  }
+
   fs.rmSync(SSR_OUT_DIR, { recursive: true, force: true });
-  console.log(`Pre-rendered ${ROUTES.length} static SEO routes into dist/.`);
+  console.log(
+    `Pre-rendered ${CORE_ROUTES.length + BLOG_ARTICLES.length} static SEO routes into dist/.`
+  );
 }
 
 run().catch((err) => {
