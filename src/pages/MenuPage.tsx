@@ -1,4 +1,5 @@
 import { CafeImage } from '../components/CafeImage';
+import { FaqSection } from '../components/FaqSection';
 import {
   IMAGES,
   MENU_SECTIONS,
@@ -7,6 +8,7 @@ import {
   type MenuCategory,
   type PageId,
 } from '../data/museData';
+import { PAGE_FAQS } from '../data/seoData';
 
 interface MenuPageProps {
   activeCategory: MenuCategory;
@@ -141,6 +143,11 @@ export function MenuPage({
         </a>
         .
       </p>
+      <FaqSection
+        id="menu-faq"
+        heading="Questions about the Muse Cafe menu in Kalyan?"
+        items={PAGE_FAQS.menu ?? []}
+      />
     </div>
   );
 }

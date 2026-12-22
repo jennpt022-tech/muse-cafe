@@ -1,4 +1,5 @@
 import { CafeImage } from '../components/CafeImage';
+import { FaqSection } from '../components/FaqSection';
 import {
   HOUSE_FAVORITES,
   IMAGES,
@@ -6,6 +7,7 @@ import {
   type MenuCategory,
   type PageId,
 } from '../data/museData';
+import { PAGE_FAQS } from '../data/seoData';
 
 interface HomePageProps {
   onNavigate: (page: PageId, category?: MenuCategory) => void;
@@ -89,7 +91,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           {HOUSE_FAVORITES.map((item) => (
             <a
               key={item.id}
-              href={PAGE_PATHS.menu}
+              href={`${PAGE_PATHS.menu}?category=${item.category}`}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('menu', item.category);
@@ -148,6 +150,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
           .
         </p>
       </section>
+
+      <FaqSection
+        id="home-faq"
+        heading="What should you know before visiting Muse Cafe in Kalyan?"
+        items={PAGE_FAQS.home ?? []}
+      />
     </div>
   );
 }

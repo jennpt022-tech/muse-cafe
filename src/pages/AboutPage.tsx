@@ -1,4 +1,5 @@
 import { CafeImage } from '../components/CafeImage';
+import { FaqSection } from '../components/FaqSection';
 import {
   IMAGES,
   PAGE_PATHS,
@@ -6,6 +7,7 @@ import {
   type MenuCategory,
   type PageId,
 } from '../data/museData';
+import { PAGE_FAQS } from '../data/seoData';
 
 interface AboutPageProps {
   onNavigate: (page: PageId, category?: MenuCategory) => void;
@@ -54,7 +56,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           {STORY_PILLARS.map((pillar) => (
             <a
               key={pillar.title}
-              href={PAGE_PATHS.menu}
+              href={`${PAGE_PATHS.menu}?category=${pillar.targetCategory}`}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('menu', pillar.targetCategory);
@@ -100,6 +102,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </a>
         .
       </p>
+      <FaqSection
+        id="about-faq"
+        heading="Why choose Muse Cafe in Kalyan West?"
+        items={PAGE_FAQS.about ?? []}
+      />
     </div>
   );
 }

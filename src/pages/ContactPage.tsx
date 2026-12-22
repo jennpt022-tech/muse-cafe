@@ -1,7 +1,9 @@
 import { type FormEvent, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { CafeImage } from '../components/CafeImage';
+import { FaqSection } from '../components/FaqSection';
 import { CAFE_INFO, IMAGES, PAGE_PATHS, type PageId } from '../data/museData';
+import { PAGE_FAQS } from '../data/seoData';
 
 interface ContactPageProps {
   onNavigate?: (page: PageId) => void;
@@ -256,6 +258,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           )}
         </form>
       </section>
+      <FaqSection
+        id="contact-faq"
+        heading="How do you visit or contact Muse Cafe in Kalyan?"
+        items={PAGE_FAQS.contact ?? []}
+      />
     </div>
   );
 }

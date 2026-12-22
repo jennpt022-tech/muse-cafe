@@ -1,4 +1,5 @@
 import { CafeImage } from '../components/CafeImage';
+import { FaqSection } from '../components/FaqSection';
 import {
   BLOG_ARTICLES,
   IMAGES,
@@ -7,6 +8,7 @@ import {
   type MenuCategory,
   type PageId,
 } from '../data/museData';
+import { PAGE_FAQS } from '../data/seoData';
 
 interface BlogPageProps {
   onNavigate: (page: PageId, category?: MenuCategory) => void;
@@ -126,6 +128,11 @@ export function BlogPage({ onNavigate, onOpenPost }: BlogPageProps) {
         </a>
         .
       </p>
+      <FaqSection
+        id="blog-faq"
+        heading="What will you find on the Muse Cafe Kalyan blog?"
+        items={PAGE_FAQS.blog ?? []}
+      />
     </div>
   );
 }

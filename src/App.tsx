@@ -2,16 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import {
-  CAFE_JSON_LD,
   PAGE_PATHS,
   PAGE_SEO,
   getBlogPostBySlug,
-  getBlogPostJsonLd,
   getBlogPostPath,
   getBlogPostSeo,
   type MenuCategory,
   type PageId,
 } from './data/museData';
+import { buildPageJsonLd } from './data/seoData';
 import { AboutPage } from './pages/AboutPage';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
@@ -31,6 +30,14 @@ const PATH_TO_PAGE: Record<string, Exclude<PageId, 'not-found'>> = {
   '/book-a-table': 'book-a-table',
 };
 
+const VALID_MENU_CATEGORIES = new Set<MenuCategory>([
+  'all',
+  'coffee',
+  'matcha',
+  'food',
+  'desserts',
+]);
+
 interface RouteState {
   page: PageId;
   blogSlug: string | null;
@@ -40,6 +47,15 @@ function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
   const cleaned = pathname.replace(/\/+$/, '').toLowerCase();
   return cleaned || '/';
+}
+
+function readCategoryFromSearch(): MenuCategory {
+  if (typeof window === 'undefined') return 'all';
+  const param = new URLSearchParams(window.location.search).get('category');
+  if (param && VALID_MENU_CATEGORIES.has(param as MenuCategory)) {
+    return param as MenuCategory;
+  }
+  return 'all';
 }
 
 function readRouteFromLocation(): RouteState {
@@ -115,7 +131,9 @@ export default function App({ initialPage, initialBlogSlug }: AppProps = {}) {
     }
     return readRouteFromLocation();
   });
-  const [menuCategory, setMenuCategory] = useState<MenuCategory>('all');
+  const [menuCategory, setMenuCategory] = useState<MenuCategory>(() =>
+    initialPage ? 'all' : readCategoryFromSearch()
+  );
 
   const activeArticle =
     route.page === 'blog' ? getBlogPostBySlug(route.blogSlug) : undefined;
@@ -144,18 +162,13 @@ export default function App({ initialPage, initialBlogSlug }: AppProps = {}) {
       removeMeta('name', 'robots');
     }
 
-    if (activeArticle) {
-      syncJsonLd(getBlogPostJsonLd(activeArticle));
-    } else if (seo.includeJsonLd) {
-      syncJsonLd(CAFE_JSON_LD);
-    } else {
-      syncJsonLd(null);
-    }
+    syncJsonLd(buildPageJsonLd(route.page, activeArticle));
   }, [route.page, activeArticle]);
 
   useEffect(() => {
     const handlePopState = () => {
       setRoute(readRouteFromLocation());
+      setMenuCategory(readCategoryFromSearch());
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -166,15 +179,32 @@ export default function App({ initialPage, initialBlogSlug }: AppProps = {}) {
       setRoute({ page: 'not-found', blogSlug: null });
       return;
     }
-    if (page === 'menu' && category) {
-      setMenuCategory(category);
+    const nextCategory =
+      page === 'menu' ? (category ?? 'all') : menuCategory;
+    if (page === 'menu') {
+      setMenuCategory(nextCategory);
     }
-    const targetPath = PAGE_PATHS[page];
+    const basePath = PAGE_PATHS[page];
+    const nextUrl =
+      page === 'menu' && nextCategory !== 'all'
+        ? `${basePath}?category=${nextCategory}`
+        : basePath;
     setRoute({ page, blogSlug: null });
-    if (normalizePath(window.location.pathname) !== targetPath) {
-      window.history.pushState({ page, blogSlug: null }, '', targetPath);
+    if (`${normalizePath(window.location.pathname)}${window.location.search}` !== nextUrl) {
+      window.history.pushState({ page, blogSlug: null }, '', nextUrl);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [menuCategory]);
+
+  const handleMenuCategoryChange = useCallback((category: MenuCategory) => {
+    setMenuCategory(category);
+    const nextUrl =
+      category === 'all'
+        ? PAGE_PATHS.menu
+        : `${PAGE_PATHS.menu}?category=${category}`;
+    if (normalizePath(window.location.pathname) === PAGE_PATHS.menu) {
+      window.history.replaceState({ page: 'menu', blogSlug: null }, '', nextUrl);
+    }
   }, []);
 
   const openBlogPost = useCallback((slug: string) => {
@@ -199,7 +229,7 @@ export default function App({ initialPage, initialBlogSlug }: AppProps = {}) {
         {route.page === 'menu' && (
           <MenuPage
             activeCategory={menuCategory}
-            onCategoryChange={setMenuCategory}
+            onCategoryChange={handleMenuCategoryChange}
             onNavigate={navigate}
           />
         )}

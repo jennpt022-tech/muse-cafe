@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useState } from 'react';
 import { CafeImage } from '../components/CafeImage';
+import { FaqSection } from '../components/FaqSection';
 import {
   GUEST_OPTIONS,
   IMAGES,
@@ -9,6 +10,7 @@ import {
   type PageId,
   type SavedReservation,
 } from '../data/museData';
+import { PAGE_FAQS } from '../data/seoData';
 
 const STORAGE_KEY = 'muse_cafe_last_reservation';
 
@@ -330,6 +332,11 @@ export function ReservationPage({ onNavigate }: ReservationPageProps) {
           </div>
         </div>
       </section>
+      <FaqSection
+        id="reservation-faq"
+        heading="Questions about booking a table at Muse Cafe?"
+        items={PAGE_FAQS['book-a-table'] ?? []}
+      />
     </div>
   );
 }

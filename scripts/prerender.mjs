@@ -105,10 +105,9 @@ async function run() {
     PAGE_SEO,
     PAGE_PATHS,
     SITE_URL,
-    CAFE_JSON_LD,
     BLOG_ARTICLES,
+    buildPageJsonLd,
     getBlogPostSeo,
-    getBlogPostJsonLd,
   } = await import(serverEntryUrl);
 
   for (const route of CORE_ROUTES) {
@@ -118,7 +117,7 @@ async function run() {
       seo,
       appHtml,
       ogType: 'website',
-      jsonLd: seo.includeJsonLd ? CAFE_JSON_LD : null,
+      jsonLd: buildPageJsonLd(route.page),
     });
 
     const outPath = path.join(DIST_DIR, route.outFile);
@@ -133,7 +132,7 @@ async function run() {
       seo,
       appHtml,
       ogType: 'article',
-      jsonLd: getBlogPostJsonLd(article),
+      jsonLd: buildPageJsonLd('blog', article),
     });
 
     const outPath = path.join(DIST_DIR, 'blog', article.id, 'index.html');

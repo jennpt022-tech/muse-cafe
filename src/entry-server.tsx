@@ -2,22 +2,20 @@ import { renderToString } from 'react-dom/server';
 import App from './App.tsx';
 import {
   BLOG_ARTICLES,
-  CAFE_JSON_LD,
   PAGE_PATHS,
   PAGE_SEO,
   SITE_URL,
-  getBlogPostJsonLd,
   getBlogPostSeo,
   type PageId,
 } from './data/museData.ts';
+import { buildPageJsonLd } from './data/seoData.ts';
 
 export {
   BLOG_ARTICLES,
-  CAFE_JSON_LD,
   PAGE_PATHS,
   PAGE_SEO,
   SITE_URL,
-  getBlogPostJsonLd,
+  buildPageJsonLd,
   getBlogPostSeo,
 };
 
