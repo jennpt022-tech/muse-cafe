@@ -4,8 +4,26 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function resolveSiteUrl(): string {
+  const explicit = process.env.SITE_URL || process.env.VITE_SITE_URL;
+  if (explicit) {
+    return explicit.replace(/\/+$/, '');
+  }
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  if (vercelHost) {
+    return `https://${vercelHost.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
+  }
+  return 'https://musecafe-kalyan.vercel.app';
+}
+
 export default defineConfig(() => {
+  const siteUrl = resolveSiteUrl();
+
   return {
+    define: {
+      'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl),
+    },
     plugins: [
       react(),
       tailwindcss(),

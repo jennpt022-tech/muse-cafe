@@ -9,7 +9,9 @@ export type PageId =
 
 export type MenuCategory = 'all' | 'coffee' | 'matcha' | 'food' | 'desserts';
 
-export const SITE_URL = 'https://musecafe-kalyan.vercel.app';
+export const SITE_URL = (
+  import.meta.env.VITE_SITE_URL || 'https://musecafe-kalyan.vercel.app'
+).replace(/\/+$/, '');
 
 export const PAGE_PATHS: Record<Exclude<PageId, 'not-found'>, string> = {
   home: '/',

@@ -103,6 +103,8 @@ async function run() {
   const {
     renderPage,
     PAGE_SEO,
+    PAGE_PATHS,
+    SITE_URL,
     CAFE_JSON_LD,
     BLOG_ARTICLES,
     getBlogPostSeo,
@@ -139,9 +141,37 @@ async function run() {
     fs.writeFileSync(outPath, html, 'utf-8');
   }
 
+  const today = '2026-12-20';
+  const sitemapEntries = [
+    { loc: `${SITE_URL}${PAGE_PATHS.home}`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${SITE_URL}${PAGE_PATHS.menu}`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${SITE_URL}${PAGE_PATHS.about}`, lastmod: today, changefreq: 'monthly', priority: '0.7' },
+    { loc: `${SITE_URL}${PAGE_PATHS.blog}`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    ...BLOG_ARTICLES.map((article) => ({
+      loc: `${SITE_URL}/blog/${article.id}`,
+      lastmod: article.publishedDate,
+      changefreq: 'monthly',
+      priority: '0.7',
+    })),
+    { loc: `${SITE_URL}${PAGE_PATHS.contact}`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}${PAGE_PATHS['book-a-table']}`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+  ];
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries
+    .map(
+      (entry) =>
+        `  <url>\n    <loc>${escapeHtml(entry.loc)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
+    )
+    .join('\n')}\n</urlset>\n`;
+
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
+
   fs.rmSync(SSR_OUT_DIR, { recursive: true, force: true });
   console.log(
-    `Pre-rendered ${CORE_ROUTES.length + BLOG_ARTICLES.length} static SEO routes into dist/.`
+    `Pre-rendered ${CORE_ROUTES.length + BLOG_ARTICLES.length} static SEO routes, sitemap.xml, and robots.txt for ${SITE_URL}.`
   );
 }
 

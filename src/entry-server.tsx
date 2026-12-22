@@ -3,7 +3,9 @@ import App from './App.tsx';
 import {
   BLOG_ARTICLES,
   CAFE_JSON_LD,
+  PAGE_PATHS,
   PAGE_SEO,
+  SITE_URL,
   getBlogPostJsonLd,
   getBlogPostSeo,
   type PageId,
@@ -12,7 +14,9 @@ import {
 export {
   BLOG_ARTICLES,
   CAFE_JSON_LD,
+  PAGE_PATHS,
   PAGE_SEO,
+  SITE_URL,
   getBlogPostJsonLd,
   getBlogPostSeo,
 };
